@@ -1,0 +1,43 @@
+# Example configuration for Crypto Trading Bot
+# Copy this file to config.yaml and update with your settings
+
+# Binance API Configuration
+api:
+  key: "your_binance_api_key_here"
+  secret: "your_binance_api_secret_here"
+  testnet: true  # Set to false for live trading (USE WITH CAUTION!)
+  
+# Trading Configuration
+trading:
+  symbol: "BTCUSDT"  # Trading pair
+  timeframe: "1h"    # Candlestick interval (1h for 1-hour)
+  
+# Moving Average Strategy Parameters
+strategy:
+  short_ma_period: 20   # Short-term moving average period
+  long_ma_period: 50    # Long-term moving average period
+  buffer_size: 200      # Number of candlesticks to maintain in buffer
+  
+# Risk Management Settings
+risk:
+  position_size_percent: 2.0    # Percentage of account balance per trade
+  stop_loss_percent: 2.0        # Stop loss percentage below entry price
+  daily_loss_limit: 5.0         # Maximum daily loss percentage
+  max_position_size: 1000.0     # Maximum position size in quote currency
+  
+# Logging Configuration
+logging:
+  level: "INFO"           # Log level: DEBUG, INFO, WARNING, ERROR
+  max_file_size_mb: 10    # Maximum log file size before rotation
+  backup_count: 5         # Number of backup log files to keep
+  
+# Error Handling Configuration
+error_handling:
+  max_retries: 3              # Maximum number of API retry attempts
+  retry_delay_seconds: 1      # Initial retry delay (exponential backoff)
+  max_retry_delay_seconds: 60 # Maximum retry delay
+  
+# Performance Settings
+performance:
+  update_interval_seconds: 60  # How often to check for new signals
+  data_refresh_minutes: 5      # How often to refresh market data
